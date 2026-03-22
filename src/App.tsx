@@ -53,6 +53,7 @@ export default function App() {
   const [sortBy, setSortBy] = useState<'priority' | 'dueDate' | 'createdAt'>('priority');
   const [searchQuery, setSearchQuery] = useState('');
   const [editingTask, setEditingTask] = useState<Task | null>(null);
+  const [authMode, setAuthMode] = useState<'signin' | 'signup'>('signin');
 
   // Test connection to Firestore
   useEffect(() => {
@@ -172,20 +173,57 @@ export default function App() {
           animate={{ opacity: 1, y: 0 }}
           className="max-w-md w-full bg-white p-10 rounded-[2.5rem] shadow-xl shadow-zinc-200/50 border border-zinc-100 text-center"
         >
+          <div className="flex bg-zinc-100 p-1 rounded-2xl mb-8">
+            <button 
+              onClick={() => setAuthMode('signin')}
+              className={cn(
+                "flex-1 py-2 rounded-xl text-[10px] font-bold uppercase tracking-widest transition-all",
+                authMode === 'signin' ? "bg-white text-zinc-900 shadow-sm" : "text-zinc-400"
+              )}
+            >
+              Sign In
+            </button>
+            <button 
+              onClick={() => setAuthMode('signup')}
+              className={cn(
+                "flex-1 py-2 rounded-xl text-[10px] font-bold uppercase tracking-widest transition-all",
+                authMode === 'signup' ? "bg-white text-zinc-900 shadow-sm" : "text-zinc-400"
+              )}
+            >
+              Sign Up
+            </button>
+          </div>
+
           <div className="w-20 h-20 bg-zinc-900 rounded-[2rem] flex items-center justify-center mx-auto mb-8 shadow-lg shadow-zinc-900/20">
             <CheckSquare className="w-10 h-10 text-white" />
           </div>
-          <h1 className="text-3xl font-bold text-zinc-900 mb-3 tracking-tight">Priority Tasks</h1>
+          <h1 className="text-3xl font-bold text-zinc-900 mb-3 tracking-tight">
+            {authMode === 'signin' ? 'Welcome Back' : 'Get Started'}
+          </h1>
           <p className="text-zinc-500 mb-10 leading-relaxed font-medium">
-            Organize your daily workflow with priority-based sorting and smart reminders.
+            {authMode === 'signin' 
+              ? 'Sign in to access your tasks and stay productive.' 
+              : 'Create an account to start organizing your daily workflow.'}
           </p>
           <button
             onClick={handleLogin}
             className="w-full bg-zinc-900 text-white py-4 rounded-2xl font-bold uppercase tracking-widest hover:bg-zinc-800 transition-all flex items-center justify-center gap-3 shadow-lg shadow-zinc-900/10 active:scale-[0.98]"
           >
             <LogIn className="w-5 h-5" />
-            Sign in with Google
+            {authMode === 'signin' ? 'Sign in with Google' : 'Sign up with Google'}
           </button>
+          
+          <p className="mt-8 text-xs text-zinc-400 font-medium">
+            {authMode === 'signin' 
+              ? "Don't have an account? " 
+              : "Already have an account? "}
+            <button 
+              onClick={() => setAuthMode(authMode === 'signin' ? 'signup' : 'signin')}
+              className="text-zinc-900 font-bold hover:underline"
+            >
+              {authMode === 'signin' ? 'Sign Up' : 'Sign In'}
+            </button>
+          </p>
         </motion.div>
       </div>
     );
