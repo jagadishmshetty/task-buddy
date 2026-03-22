@@ -1,0 +1,43 @@
+{
+  "entities": {
+    "Task": {
+      "title": "Task",
+      "description": "A user's task with priority and due date.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "description": "The title of the task." },
+        "description": { "type": "string", "description": "A detailed description of the task." },
+        "priority": { "type": "string", "enum": ["high", "medium", "low"], "description": "The priority level." },
+        "dueDate": { "type": "string", "format": "date-time", "description": "When the task is due." },
+        "completed": { "type": "boolean", "description": "Whether the task is finished." },
+        "userId": { "type": "string", "description": "The UID of the owner." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "When the task was created." }
+      },
+      "required": ["title", "priority", "userId", "completed"]
+    },
+    "User": {
+      "title": "User",
+      "description": "A user's profile and settings.",
+      "type": "object",
+      "properties": {
+        "displayName": { "type": "string", "description": "The user's full name." },
+        "email": { "type": "string", "format": "email", "description": "The user's email address." },
+        "photoURL": { "type": "string", "format": "uri", "description": "The user's profile picture URL." },
+        "bio": { "type": "string", "description": "A short biography." },
+        "role": { "type": "string", "enum": ["admin", "user"], "description": "The user's role." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "When the profile was last updated." }
+      },
+      "required": ["displayName", "email", "role"]
+    }
+  },
+  "firestore": {
+    "tasks/{taskId}": {
+      "schema": "Task",
+      "description": "Collection of tasks."
+    },
+    "users/{userId}": {
+      "schema": "User",
+      "description": "User profile documents."
+    }
+  }
+}

@@ -1,0 +1,5 @@
+{
+  "name": "Task Manager",
+  "description": "A daily task organizer with priority-based sorting and reminders to help you stay productive.",
+  "requestFramePermissions": []
+}
